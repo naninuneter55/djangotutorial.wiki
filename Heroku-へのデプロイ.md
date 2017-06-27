@@ -11,7 +11,8 @@ $ brew install heroku
 
 ```
 $ heroku login
-Enter your Heroku credentials.
+Enter your Heroku credentials:
 Email: naninuneter55@gmail.com
-Password (typing will be hidden):
-Authentication successful.```
+Password: **************
+Logged in as naninuneter55@gmail.com
+```
