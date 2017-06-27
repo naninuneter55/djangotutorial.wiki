@@ -3,4 +3,6 @@
 
 # Heroku toolbelt インストール
 
-`brew install heroku`
+```
+$ brew install heroku
+```
