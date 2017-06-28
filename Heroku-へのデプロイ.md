@@ -138,4 +138,10 @@ $ heroku open
 heroku run bash
 ~$  ./manage.py makemigrations
 ~$  ./manage.py migrate
+./manage.py createsuperuser
+Username (leave blank to use 'u12051'): admin
+Email address: admin@foo.com
+Password: 
+Password (again): 
+Superuser created successfully.
 ~$  exit
