@@ -89,4 +89,53 @@ $ foreman start
 ```
 http://localhost:5000/polls/ でアクセスできればOK
 
+# Django設定
 
+settings.pyの最後尾に以下の内容を追加
+
+```
+# Parse database configuration from $DATABASE_URL
+import dj_database_url
+DATABASES['default'] =  dj_database_url.config()
+
+# Honor the 'X-Forwarded-Proto' header for request.is_secure()
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Allow all host headers
+ALLOWED_HOSTS = ['*']
+
+# Static asset configuration
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_ROOT = 'staticfiles'
+STATIC_URL = '/static/'
+
+STATICFILES_DIRS = (
+    os.path.join(BASE_DIR, 'static'),
+)
+```
+
+wsgi.pyを以下の内容で書き換える
+
+```
+import os
+from django.core.wsgi import get_wsgi_application
+from dj_static import Cling
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "djangotutorial.settings")
+
+application = Cling(get_wsgi_application())
+```
+
+$ heroku create djangotutorial2
+
+HerokuでGitHub連携設定
+
+$ heroku ps:scale web=1
+
+$ heroku open
+
+heroku run bash
+~$  ./manage.py makemigrations
+~$  ./manage.py migrate
+~$  exit
