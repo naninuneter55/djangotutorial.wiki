@@ -80,7 +80,7 @@ Installing ri documentation for foreman-0.84.0
 ### ローカルサーバーを起動
 
 ```
-$ foreman start
+(xxx) $ foreman start
 19:37:11 web.1  | started with pid 11284
 19:37:12 web.1  | [2017-06-28 19:37:12 +0900] [11284] [INFO] Starting gunicorn 19.7.1
 19:37:12 web.1  | [2017-06-28 19:37:12 +0900] [11284] [INFO] Listening at: http://0.0.0.0:5000 (11284)
@@ -127,15 +127,32 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "djangotutorial.settings")
 application = Cling(get_wsgi_application())
 ```
 
-$ heroku create djangotutorial2
+# herokuへデプロイ
 
-HerokuでGitHub連携設定
+## herokuにリポジトリを作成（アプリケーションの登録）
 
-$ heroku ps:scale web=1
+```
+(xxx) $ heroku create djangotutorial2
+```
 
+## HerokuでGitHub連携設定
+
+## dynoの数を設定
+
+```
+(xxx) $ heroku ps:scale web=1
+```
+
+## ブラウザから確認
+
+```
 $ heroku open
+```
 
-heroku run bash
+## DBマイグレーション
+
+```
+(xxx) $ heroku run bash
 ~$  ./manage.py makemigrations
 ~$  ./manage.py migrate
 ./manage.py createsuperuser
@@ -145,3 +162,4 @@ Password:
 Password (again): 
 Superuser created successfully.
 ~$  exit
+```
